@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c2d">
+  <meta name="description" content="24 pequeños gestos para cuidarte esta Navidad. Calendario de Adviento Saludable.">
+  <title>Adviento Saludable · 24 días para cuidarte</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+    :root{--forest:#123c2d;--pine:#1d5941;--red:#a63836;--gold:#e4bd70;--cream:#fffaf0;--paper:#f5eddf;--ink:#20352c;--muted:#718078;--white:#fff;--shadow:0 12px 32px #102d2118}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:var(--cream);background-image:radial-gradient(#d7c8aa55 1px,transparent 1px);background-size:22px 22px}
+    .hero{position:relative;overflow:hidden;text-align:center;padding:56px 20px 46px;color:#fff;background:linear-gradient(135deg,#0d3025,#1e5941 62%,#275d43)}
+    .hero:before,.hero:after{content:"✦";position:absolute;color:#e4bd70aa;font-size:110px}.hero:before{left:5%;top:10px}.hero:after{right:6%;bottom:-22px}
+    .eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:#e9cf9d}
+    h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,7vw,4.7rem);line-height:1.04;margin:15px auto 12px;max-width:850px}
+    .hero p{max-width:570px;margin:0 auto;color:#e2eee6;line-height:1.7;font-size:1.02rem}
+    .hero .date{display:inline-block;margin-top:24px;padding:8px 15px;border:1px solid #ffffff55;border-radius:99px;color:#f6e5c4;font-size:.82rem}
+    main{max-width:1100px;margin:auto;padding:34px 20px 70px}
+    .intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+    .intro h2{font:700 1.65rem 'Playfair Display',serif;margin:0;color:var(--forest)}
+    .intro p{margin:5px 0 0;color:var(--muted);font-size:.9rem}
+    .progress-card{background:#fff;border:1px solid #e8dfd0;border-radius:16px;padding:14px 17px;min-width:220px;box-shadow:var(--shadow)}
+    .progress-top{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:9px}
+    .track{height:8px;background:#eee8dd;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#2b7650,#d4a84e);border-radius:99px;transition:width .35s}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px;color:#69776f;font-size:.78rem}
+    .legend span{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.done{background:#2b7650}.dot.lock{background:#c9c4b8}.dot.open{background:#d7ad5d}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .door{position:relative;min-height:145px;border:1px solid #d9c9ad;border-radius:15px;padding:15px 12px;color:#fff;background:linear-gradient(145deg,#a53a38,#7e292b);box-shadow:0 5px 0 #652224,0 10px 20px #2c20101a;cursor:pointer;text-align:center;transition:transform .18s,box-shadow .18s;overflow:hidden}
+    .door:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff55;border-radius:10px;pointer-events:none}
+    .door:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 8px 0 #652224,0 15px 24px #2c201022}
+    .door:disabled{cursor:not-allowed;filter:saturate(.58);opacity:.72}
+    .door .number{font:800 2.2rem 'Playfair Display',serif;display:block;color:#ffe8b7;line-height:1.2}
+    .door .symbol{font-size:1.35rem;display:block;margin:8px 0 4px}.door .state{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#f8e6d3}
+    .door.done{background:linear-gradient(145deg,#286747,#174a35);box-shadow:0 5px 0 #103624,0 10px 20px #2c20101a;border-color:#d6bd82}
+    .door.done .number{color:#f1d89e}
+    .door.today{outline:3px solid #d9b66f;outline-offset:3px}
+    .door.locked{background:linear-gradient(145deg,#8b8b7e,#676d63);box-shadow:0 5px 0 #4e554c;border-color:#d0d0bd}
+    .note{text-align:center;color:#8a938c;font-size:.78rem;margin:20px 0 0}
+    footer{text-align:center;background:#123c2d;color:#d9e7dc;padding:28px 18px;font-size:.85rem;line-height:1.7}
+    footer strong{color:#f0d39a}
+    .modal{position:fixed;inset:0;background:#071b13b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
+    .modal.show{display:flex}.dialog{width:min(100%,520px);background:var(--cream);border-radius:22px;padding:28px;position:relative;box-shadow:0 25px 80px #0005;animation:pop .22s ease-out}
+    @keyframes pop{from{transform:translateY(12px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+    .close{position:absolute;right:15px;top:13px;border:0;background:#eee6d8;color:#526258;border-radius:50%;width:34px;height:34px;font-size:1.2rem;cursor:pointer}
+    .category{display:inline-block;background:#e8efe7;color:#286044;padding:6px 10px;border-radius:99px;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .dialog h3{font:700 2rem 'Playfair Display',serif;color:var(--forest);margin:14px 35px 9px 0}
+    .dialog p{line-height:1.7;color:#526258;margin:0 0 15px}
+    .tip{background:#f1e8d7;border-left:3px solid #c69b50;padding:12px 14px;border-radius:0 10px 10px 0;font-size:.88rem;line-height:1.6;margin:18px 0}
+    .complete{border:0;border-radius:99px;padding:13px 20px;background:var(--forest);color:#fff;font:700 .9rem 'DM Sans';cursor:pointer;width:100%;margin-top:5px}
+    .complete:disabled{background:#72907e;cursor:default}
+    @media(max-width:720px){.grid{grid-template-columns:repeat(3,1fr);gap:11px}.door{min-height:130px}.hero{padding:45px 18px 38px}.hero:before{left:-22px}.hero:after{right:-20px}}
+    @media(max-width:460px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.door{min-height:125px}.intro{align-items:stretch}.progress-card{width:100%}.dialog{padding:24px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">Una Navidad para sentirte bien</div>
+    <h1>Adviento<br>Saludable</h1>
+    <p>24 días, 24 pequeños gestos. Abre una casilla cada día y regálate un momento para cuidar tu cuerpo y tu mente.</p>
+    <div class="date">✧ 1 — 24 de diciembre de 2026 ✧</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><h2>Tu camino hasta Navidad</h2><p>Una sorpresa saludable te espera cada día.</p></div>
+      <div class="progress-card">
+        <div class="progress-top"><span>Tu progreso</span><span id="progressText">0 de 24 días</span></div>
+        <div class="track"><div class="bar" id="progressBar"></div></div>
+      </div>
+    </section>
+    <div class="legend"><span><i class="dot open"></i> Disponible</span><span><i class="dot lock"></i> Próximamente</span><span><i class="dot done"></i> Completado</span></div>
+    <section class="grid" id="calendar" aria-label="Casillas del calendario de Adviento"></section>
+    <p class="note">Las casillas se desbloquean según la fecha. Tu progreso se guarda en este dispositivo.</p>
+  </main>
+  <footer>Hecho con <strong>♥</strong> para una Navidad más saludable.<br><span>Pequeños hábitos, grandes cambios. Disfruta también de las fiestas sin exigencias.</span></footer>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog">
+      <button class="close" id="close" aria-label="Cerrar">×</button>
+      <span class="category" id="category"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="description"></p>
+      <div class="tip" id="tip"></div>
+      <button class="complete" id="complete">Marcar como realizado ✓</button>
+    </div>
+  </div>
+  <script>
+    const activities = [
+      ["Nutrición","Empieza el día con color","Añade una fruta a tu desayuno o a la primera comida del día. Puede ser fresca, congelada o de temporada.","Un gesto sencillo para aumentar la variedad de alimentos vegetales."],
+      ["Movimiento","Paseo consciente","Regálate un paseo de 15 minutos a un ritmo cómodo. Si puedes, deja el móvil en el bolsillo.","No hace falta convertir cada paseo en un entrenamiento."],
+      ["Hidratación","Haz una pausa para beber agua","Prepara un vaso o una botella de agua y tenla a mano durante el día.","Adapta la cantidad a tu sed, actividad y circunstancias."],
+      ["Bienestar","Cinco minutos para respirar","Siéntate cómodamente y respira con calma durante cinco minutos, sin intentar hacerlo perfecto.","Si concentrarte en la respiración te incomoda, prueba a observar los sonidos que te rodean."],
+      ["Nutrición","Incluye algo verde","Incorpora una verdura de tu gusto en una comida: ensalada, crema, salteado o verduras al horno.","La variedad importa más que encontrar un alimento milagroso."],
+      ["Descanso","Prepara tu noche","Dedica diez minutos a bajar el ritmo: atenúa luces, deja preparada la ropa o aparta pantallas.","Una rutina repetible puede facilitar la transición al descanso."],
+      ["Movimiento","Pausa activa","Levántate y mueve suavemente hombros, espalda y piernas durante tres minutos.","Evita los movimientos dolorosos y adapta el gesto a tu movilidad."],
+      ["Nutrición","Prueba una legumbre","Incluye lentejas, garbanzos o alubias en una comida, en el formato que más te guste.","Las legumbres aportan fibra y proteína vegetal."],
+      ["Bienestar","Un momento sin pantallas","Reserva 20 minutos para una actividad sin móvil: leer, conversar, dibujar o escuchar música.","No tiene que ser productivo: basta con disfrutarlo."],
+      ["Movimiento","Muévete a tu manera","Elige una actividad que te resulte agradable durante 15–20 minutos: bailar, caminar, bicicleta o movilidad.","La mejor actividad es aquella que puedes adaptar y mantener."],
+      ["Nutrición","Cocina algo sencillo","Prepara una comida casera con una fuente de proteína, vegetales y un acompañamiento que disfrutes.","No necesitas recetas complicadas para comer variado."],
+      ["Descanso","Cuida tu horario","Intenta acostarte hoy a una hora parecida a la habitual y reserva tiempo suficiente para dormir.","La regularidad suele ayudar más que perseguir una noche perfecta."],
+      ["Bienestar","Agradece algo pequeño","Anota una cosa agradable de hoy, por pequeña que parezca.","No se trata de negar los días difíciles, sino de hacer espacio a lo positivo."],
+      ["Nutrición","Come con atención","Dedica una comida a comer sentado y sin prisas, prestando atención al sabor y a la saciedad.","Escucha tus señales corporales sin juzgarte."],
+      ["Movimiento","Entrena el equilibrio","Prueba a mantenerte sobre un pie cerca de una pared o apoyo firme durante unos segundos por lado.","Prioriza la seguridad: utiliza apoyo y no lo hagas si tienes riesgo de caída."],
+      ["Hidratación","Elige tu bebida habitual","Acompaña una comida con agua o una infusión sin azúcar si te apetece.","No necesitas bebidas especiales para hidratarte."],
+      ["Nutrición","Añade frutos secos","Disfruta de un pequeño puñado de frutos secos naturales o tostados, si no tienes alergia.","Son alimentos nutritivos y energéticos; ajusta la porción a tu apetito."],
+      ["Bienestar","Conecta con alguien","Envía un mensaje o llama a alguien con quien te apetezca hablar.","Cuidar los vínculos también forma parte del bienestar."],
+      ["Movimiento","Estira con suavidad","Dedica cinco minutos a movimientos suaves de movilidad que te sienten bien.","No fuerces el rango ni rebotes; el estiramiento no debería doler."],
+      ["Nutrición","Dale protagonismo a la fruta","Prepara una macedonia sencilla o añade fruta a un yogur natural o a tu merienda.","Combina alimentos que te gusten: no hay una única forma correcta."],
+      ["Descanso","Crea un rincón tranquilo","Ordena un pequeño espacio y conviértelo en tu lugar para leer, descansar o desconectar.","Un entorno agradable puede ayudarte a bajar revoluciones."],
+      ["Bienestar","Regálate un descanso real","Haz una pausa breve sin tareas ni obligaciones. Respira, mira por la ventana o escucha música.","Descansar también es una actividad valiosa."],
+      ["Nutrición","Disfruta sin culpa","Comparte un alimento o plato típico de estas fechas que te guste y saboréalo con tranquilidad.","La salud también incluye disfrutar de la comida y de la vida social."],
+      ["Navidad","Tu compromiso amable","Piensa en un hábito pequeño que quieras mantener después de Navidad y escribe cuándo lo pondrás en práctica.","Elige algo realista. La constancia se construye paso a paso."]
+    ];
+    const today = new Date();
+    const isDecember2026 = today.getFullYear() === 2026 && today.getMonth() === 11;
+    const simulatedDay = isDecember2026 ? today.getDate() : 0;
+    const maxUnlocked = Math.min(24, Math.max(0, simulatedDay));
+    const key = "advientoSaludable2026";
+    let completed = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+    let activeDay = null;
+    const symbols = ["🍎","🚶","💧","🌿","🥦","🌙","🤸","🥣","📵","💃","🍲","🛏️","✨","🍽️","⚖️","🫗","🥜","💌","🧘","🍊","🕯️","☁️","🎄","⭐"];
+    const calendar = document.getElementById("calendar");
+    function render(){
+      calendar.innerHTML = "";
+      activities.forEach((item,i)=>{
+        const day=i+1, unlocked=day<=maxUnlocked, done=completed.has(day);
+        const button=document.createElement("button");
+        button.className="door"+(done?" done":"")+(day===maxUnlocked && unlocked?" today":"")+(unlocked?"":" locked");
+        button.disabled=!unlocked;
+        button.setAttribute("aria-label",`Día ${day}${done?", completado":unlocked?", disponible":", bloqueado"}`);
+        button.innerHTML=`<span class="number">${String(day).padStart(2,"0")}</span><span class="symbol">${done?"✓":symbols[i]}</span><span class="state">${done?"Completado":unlocked?"Abrir sorpresa":"Próximamente"}</span>`;
+        button.addEventListener("click",()=>openDay(day));
+        calendar.appendChild(button);
+      });
+      const count=completed.size;
+      document.getElementById("progressText").textContent=`${count} de 24 días`;
+      document.getElementById("progressBar").style.width=(count/24*100)+"%";
+    }
+    function openDay(day){
+      activeDay=day;
+      const item=activities[day-1];
+      document.getElementById("category").textContent=item[0];
+      document.getElementById("modalTitle").textContent=`Día ${day}: ${item[1]}`;
+      document.getElementById("description").textContent=item[2];
+      document.getElementById("tip").textContent=item[3];
+      const btn=document.getElementById("complete");
+      btn.disabled=completed.has(day);
+      btn.textContent=btn.disabled?"¡Reto completado! ✓":"Marcar como realizado ✓";
+      document.getElementById("modal").classList.add("show");
+      document.getElementById("close").focus();
+    }
+    function closeModal(){document.getElementById("modal").classList.remove("show");}
+    document.getElementById("close").addEventListener("click",closeModal);
+    document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+    document.getElementById("complete").addEventListener("click",()=>{
+      if(activeDay===null)return;
+      completed.add(activeDay);
+      localStorage.setItem(key,JSON.stringify([...completed]));
+      render();
+      document.getElementById("complete").disabled=true;
+      document.getElementById("complete").textContent="¡Reto completado! ✓";
+    });
+    render();
+  </script>
+</body>
+</html>
